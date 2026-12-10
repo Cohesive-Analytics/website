@@ -10,6 +10,9 @@ const {
   title = 'Cohesive Analytics',
   description = 'A hands on data consultancy building and implementing transformational plans for agile businesses.'
 } = Astro.props;
+
+const rawBase = import.meta.env.BASE_URL;
+const PREFIX = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 ---
 
 <!doctype html>
@@ -31,7 +34,7 @@ const {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="/images/logo.png" />
 
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href={`${PREFIX}favicon.ico`} />
 
     <!-- Google Analytics 4 — Consent Mode v2 (GDPR / ePrivacy)
          Default: analytics_storage DENIED -> cookieless diagnostic measurement only
@@ -79,26 +82,26 @@ const {
       <div class="header-bg absolute inset-0 bg-paper/95 opacity-0 shadow-sm backdrop-blur-sm transition-opacity duration-300"></div>
 
       <div class="relative mx-auto flex h-20 max-w-site items-center justify-between px-[4vw]">
-        <a href="/" class="group" aria-label="Cohesive Analytics home">
+        <a href={PREFIX} class="group" aria-label="Cohesive Analytics home">
           <img
-            src="/images/logo.png"
+            src={`${PREFIX}images/logo.png`}
             alt="Cohesive Analytics"
             class="h-[50px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </a>
 
         <nav class="hidden items-center gap-8 md:flex" aria-label="Main">
-          <a href="/#sherpa" class="text-sm font-medium text-ink transition-colors hover:text-primary">
+          <a href={`${PREFIX}#sherpa`} class="text-sm font-medium text-ink transition-colors hover:text-primary">
             About
           </a>
-          <a href="/#approach" class="text-sm font-medium text-ink transition-colors hover:text-primary">
+          <a href={`${PREFIX}#approach`} class="text-sm font-medium text-ink transition-colors hover:text-primary">
             Approach
           </a>
-          <a href="/#services" class="text-sm font-medium text-ink transition-colors hover:text-primary">
+          <a href={`${PREFIX}#services`} class="text-sm font-medium text-ink transition-colors hover:text-primary">
             Services
           </a>
           <a
-            href="/#contact"
+            href={`${PREFIX}#contact`}
             class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-paper transition-colors hover:bg-primary"
           >
             Contact
@@ -124,25 +127,25 @@ const {
     >
       <nav class="flex flex-col gap-2 px-[6vw]" aria-label="Mobile">
         <a
-          href="/#sherpa"
+          href={`${PREFIX}#sherpa`}
           class="mobile-link rounded-2xl px-4 py-4 text-2xl font-semibold text-ink transition-colors hover:bg-accent-soft/30"
         >
           About
         </a>
         <a
-          href="/#approach"
+          href={`${PREFIX}#approach`}
           class="mobile-link rounded-2xl px-4 py-4 text-2xl font-semibold text-ink transition-colors hover:bg-accent-soft/30"
         >
           Approach
         </a>
         <a
-          href="/#services"
+          href={`${PREFIX}#services`}
           class="mobile-link rounded-2xl px-4 py-4 text-2xl font-semibold text-ink transition-colors hover:bg-accent-soft/30"
         >
           Services
         </a>
         <a
-          href="/#contact"
+          href={`${PREFIX}#contact`}
           class="mobile-link rounded-2xl px-4 py-4 text-2xl font-semibold text-ink transition-colors hover:bg-accent-soft/30"
         >
           Contact
@@ -166,7 +169,7 @@ const {
           This site counts visits anonymously, without cookies. With your approval we also set
           Google Analytics cookies to measure how you use the site across visits. The site works
           fully either way. Details in our
-          <a href="/privacy-policy" class="text-accent underline hover:opacity-80">Privacy Policy</a>.
+          <a href={`${PREFIX}privacy-policy`} class="text-accent underline hover:opacity-80">Privacy Policy</a>.
         </p>
         <div class="flex shrink-0 gap-3">
           <button
