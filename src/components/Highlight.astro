@@ -5,66 +5,106 @@ interface Props {
   strokeWidth?: number;
 }
 
-const { variant = 'scribble', color = 'hsl(42.5, 100%, 67.6%)', strokeWidth = 6 } = Astro.props;
+const { variant = 'scribble', color = 'hsl(42.5, 100%, 67.6%)', strokeWidth = 4 } = Astro.props;
 ---
 
 <span class="highlight-word relative inline-block">
   <slot />
   {variant === 'scribble' && (
     <svg
-      class="pointer-events-none absolute -bottom-1 left-0 h-[0.3em] w-full overflow-visible"
-      viewBox="0 0 200 20"
+      class="highlight-stroke pointer-events-none absolute -bottom-1.5 left-0 h-[0.4em] w-full -rotate-[0.8deg] overflow-visible"
+      viewBox="0 0 200 24"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
       <path
-        class="highlight-path"
-        d="M3,14 Q28,5 53,12 T103,10 T153,13 T197,8"
+        d="M4,13 C24,6 44,17 64,11 C84,5 104,16 124,10 C144,4 164,15 184,9 C190,7 194,9 196,8"
         fill="none"
         stroke={color}
         stroke-width={strokeWidth}
-        stroke-linecap="square"
+        stroke-linecap="round"
+        vector-effect="non-scaling-stroke"
+      />
+      <path
+        class="highlight-echo"
+        d="M8,18 C28,12 48,20 68,15 C88,10 108,19 128,14 C148,9 168,18 190,13"
+        fill="none"
+        stroke={color}
+        stroke-width={strokeWidth * 0.6}
+        stroke-linecap="round"
+        vector-effect="non-scaling-stroke"
       />
     </svg>
   )}
   {variant === 'circle' && (
     <svg
-      class="pointer-events-none absolute -left-[0.35em] -top-[0.18em] h-[calc(100%+0.36em)] w-[calc(100%+0.7em)] overflow-visible"
-      viewBox="0 0 200 60"
+      class="highlight-stroke pointer-events-none absolute -left-[0.3em] -top-[0.22em] h-[calc(100%+0.44em)] w-[calc(100%+0.6em)] -rotate-[0.6deg] overflow-visible"
+      viewBox="0 0 200 64"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
       <path
-        class="highlight-path"
-        d="M100,6 C146,3 193,14 194,30 C195,47 149,56 100,56 C51,56 6,47 6,30 C6,13 49,5 96,4 C118,3.5 142,6 158,10"
+        d="M100,6 C143,3 191,14 192,31 C193,49 147,59 100,58 C53,57 7,47 8,31 C9,14 54,4 100,6 C118,7 137,9 149,12"
         fill="none"
         stroke={color}
-        stroke-width={strokeWidth - 2}
+        stroke-width={strokeWidth * 0.8}
         stroke-linecap="round"
+        vector-effect="non-scaling-stroke"
+      />
+      <path
+        class="highlight-echo"
+        d="M97,12 C135,10 180,19 181,31 C182,44 145,52 100,52 C56,52 20,44 21,31 C22,19 57,12 97,12 C113,12 130,14 140,16"
+        fill="none"
+        stroke={color}
+        stroke-width={strokeWidth * 0.5}
+        stroke-linecap="round"
+        vector-effect="non-scaling-stroke"
       />
     </svg>
   )}
 </span>
 
 <style>
-  .highlight-path {
-    stroke-dasharray: 400;
-    stroke-dashoffset: 400;
+  /* Reveal via clip-path wipe (left-to-right marker sweep).
+     Deliberately avoids stroke-dash/pathLength maths, which renders
+     inconsistently on stretched (preserveAspectRatio="none") SVGs
+     with vector-effect="non-scaling-stroke" across browsers. */
+  .highlight-stroke {
+    clip-path: inset(-30% 103% -30% -3%);
   }
 
-  .highlight-visible .highlight-path {
-    animation: highlight-draw 0.5s ease forwards;
+  .highlight-visible .highlight-stroke {
+    animation: highlight-wipe 0.55s ease forwards;
   }
 
-  @keyframes highlight-draw {
+  .highlight-echo {
+    opacity: 0;
+  }
+
+  .highlight-visible .highlight-echo {
+    animation: echo-fade 0.35s ease 0.3s forwards;
+  }
+
+  @keyframes highlight-wipe {
     to {
-      stroke-dashoffset: 0;
+      clip-path: inset(-30% -3% -30% -3%);
+    }
+  }
+
+  @keyframes echo-fade {
+    to {
+      opacity: 0.5;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .highlight-path {
-      stroke-dashoffset: 0;
+    .highlight-stroke {
+      clip-path: none;
+      animation: none;
+    }
+
+    .highlight-echo {
+      opacity: 0.5;
       animation: none;
     }
   }
@@ -83,7 +123,7 @@ const { variant = 'scribble', color = 'hsl(42.5, 100%, 67.6%)', strokeWidth = 6 
           }
         }
       },
-      { threshold: 0.6 }
+      { threshold: 0.2 }
     );
     highlights.forEach((el) => observer.observe(el));
   } else {

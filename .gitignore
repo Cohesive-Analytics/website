@@ -6,6 +6,7 @@ node_modules/
 # Build outputs (never commit these)
 dist/
 build/
+.astro/
 .cache/
 .houston/
 

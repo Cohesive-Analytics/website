@@ -1,0 +1,214 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Privacy Policy | Cohesive Analytics';
+---
+
+<Layout title={title}>
+  <div class="mx-auto max-w-3xl px-[4vw] pb-24 pt-32 md:pt-40">
+    <h1 class="text-3xl font-bold text-ink md:text-4xl">Privacy Policy</h1>
+    <p class="mt-2 text-sm text-ink/50">Last updated: December 2026</p>
+
+    <div class="prose-policy mt-10 space-y-8 text-[15px] leading-relaxed text-ink/80">
+      <section>
+        <h2 class="text-xl font-semibold text-ink">1. Who we are</h2>
+        <p class="mt-3">
+          This website is operated by <strong>Cohesive Analytics</strong> (the "controller"), Dublin,
+          Ireland. For all privacy and data protection matters — including exercising your rights —
+          contact our data protection address:
+        </p>
+        <ul class="mt-3 list-disc space-y-1 pl-6">
+          <li>Email: <a href="mailto:gdpr@cohesiveanalytics.ie" class="text-primary underline">gdpr@cohesiveanalytics.ie</a></li>
+        </ul>
+        <p class="mt-3">
+          General and sales enquiries:
+          <a href="mailto:hello@cohesiveanalytics.ie" class="text-primary underline">hello@cohesiveanalytics.ie</a>.
+        </p>
+        <!-- TODO(owner): insert your legal name / registered business name and any
+             registration number here if you trade under a registered entity. -->
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">2. What data we process, why, and on what legal basis</h2>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-ink/20">
+                <th class="py-2 pr-4 font-semibold text-ink">Data</th>
+                <th class="py-2 pr-4 font-semibold text-ink">Purpose</th>
+                <th class="py-2 font-semibold text-ink">Legal basis (GDPR)</th>
+              </tr>
+            </thead>
+            <tbody class="align-top">
+              <tr class="border-b border-ink/10">
+                <td class="py-2 pr-4">Contact form submissions and other enquiries you send us (name, email, company, subject, message)</td>
+                <td class="py-2 pr-4">Responding to your enquiry</td>
+                <td class="py-2">Art. 6(1)(b) — steps at your request prior to entering a contract</td>
+              </tr>
+              <tr class="border-b border-ink/10">
+                <td class="py-2 pr-4">Website usage statistics (pages viewed, referral source, coarse geography, device/browser class)</td>
+                <td class="py-2 pr-4">Understanding how the site is used, in aggregate, to improve our services</td>
+                <td class="py-2">Art. 6(1)(a) — consent (see section 3)</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4">Cookie consent preference (stored on your device)</td>
+                <td class="py-2 pr-4">Remembering your analytics choice so we don't ask twice</td>
+                <td class="py-2">Art. 6(1)(f) — legitimate interest (strictly necessary storage)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3">
+          The contact form sends messages via your own email application (a <code class="rounded bg-ink/5 px-1">mailto:</code>
+          form). We do not operate a database or form-processing service, and your message is not stored
+          on this website by any third party.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">3. How analytics works on this site (Consent Mode)</h2>
+        <p class="mt-3">
+          We use Google Analytics 4 in <strong>Consent Mode</strong>. Concretely:
+        </p>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li>
+            <strong>Before you choose:</strong> the site sends anonymous, cookieless measurement pings so
+            that aggregate visit counts remain available as diagnostic information. No analytics cookies
+            are set on your device, no persistent identifier is created, and Google does not store raw IP
+            addresses for traffic from the EEA in this configuration. Advertising features are fully
+            disabled (<code class="rounded bg-ink/5 px-1">ad_storage</code>,
+            <code class="rounded bg-ink/5 px-1">ad_user_data</code>,
+            <code class="rounded bg-ink/5 px-1">ad_personalization</code> = denied). This measurement is
+            used only for aggregate statistics, never for profiling or cross-site tracking.
+          </li>
+          <li>
+            <strong>If you tap "Accept All":</strong> we send a consent update to Google Analytics and
+            analytics cookies (<code class="rounded bg-ink/5 px-1">_ga</code>,
+            <code class="rounded bg-ink/5 px-1">_ga_*</code>) may be set on your device to measure sessions
+            and recognise returning visits.
+          </li>
+          <li>
+            <strong>If you tap "Decline Analytics":</strong> no cookies are ever set by us, and your
+            visits continue to be counted only in the anonymous, aggregate form described above.
+          </li>
+        </ul>
+        <p class="mt-3">
+          You can change or withdraw your choice at any time by clearing this site's stored preference in
+          your browser (site data / localStorage key <code class="rounded bg-ink/5 px-1">cookie-consent</code>)
+          and revisiting — the banner will appear again.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">4. Cookies and local storage we use</h2>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-ink/20">
+                <th class="py-2 pr-4 font-semibold text-ink">Name</th>
+                <th class="py-2 pr-4 font-semibold text-ink">Type</th>
+                <th class="py-2 pr-4 font-semibold text-ink">Purpose</th>
+                <th class="py-2 font-semibold text-ink">Duration</th>
+              </tr>
+            </thead>
+            <tbody class="align-top">
+              <tr class="border-b border-ink/10">
+                <td class="py-2 pr-4"><code class="rounded bg-ink/5 px-1">cookie-consent</code></td>
+                <td class="py-2 pr-4">localStorage (first-party)</td>
+                <td class="py-2 pr-4">Remembers your analytics choice</td>
+                <td class="py-2">Until you clear it</td>
+              </tr>
+              <tr class="border-b border-ink/10">
+                <td class="py-2 pr-4"><code class="rounded bg-ink/5 px-1">_ga</code>, <code class="rounded bg-ink/5 px-1">_ga_*</code></td>
+                <td class="py-2 pr-4">Cookie (Google Analytics)</td>
+                <td class="py-2 pr-4">Distinguishes sessions and returning visitors — <em>only set after you accept</em></td>
+                <td class="py-2">Up to 2 years</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3">
+          This site sets no other cookies or trackers. Fonts (Poppins) are <strong>self-hosted</strong> on
+          this domain, so loading this page does not send any request to a font provider.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">5. Processors and international transfers</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li>
+            <strong>Google Ireland Ltd / Google LLC</strong> — Google Analytics 4. Google LLC participates
+            in the EU–US Data Privacy Framework; transfers rely on that adequacy framework and Google's
+            data processing terms. Analytics data retention is capped in our GA4 property settings.
+          </li>
+          <li>
+            <strong>GitHub, Inc.</strong> — this website is a static site served via GitHub Pages. GitHub
+            LLC also participates in the EU–US Data Privacy Framework. Standard server logs (IP address,
+            user agent, timestamp) may be processed by GitHub as described in their privacy statement.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">6. Retention</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li>Enquiry emails: kept as long as needed to handle your request and for legitimate business or tax purposes (Irish tax records: up to 6 years for financial documents).</li>
+          <li>Analytics data: retained per our GA4 property retention setting (maximum 14 months).</li>
+          <li>Consent preference: on your device only, until cleared.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">7. Your rights under GDPR</h2>
+        <p class="mt-3">You have the following rights regarding personal data we process about you:</p>
+        <ul class="mt-3 list-disc space-y-1 pl-6">
+          <li><strong>Access</strong> — obtain a copy of your data (Art. 15)</li>
+          <li><strong>Rectification</strong> — correct inaccurate data (Art. 16)</li>
+          <li><strong>Erasure</strong> — request deletion ("right to be forgotten", Art. 17)</li>
+          <li><strong>Restriction</strong> — limit our processing of your data (Art. 18)</li>
+          <li><strong>Portability</strong> — receive your data in a machine-readable format (Art. 20)</li>
+          <li><strong>Objection</strong> — object to processing based on legitimate interests (Art. 21)</li>
+          <li><strong>Withdraw consent</strong> — at any time, without affecting prior lawful processing (Art. 7(3)); for analytics, clear the site's stored preference or use your browser's cookie controls</li>
+        </ul>
+        <p class="mt-3">
+          <strong>How to exercise your rights:</strong> email
+          <a href="mailto:gdpr@cohesiveanalytics.ie" class="text-primary underline">gdpr@cohesiveanalytics.ie</a>
+          with your request. We respond free of charge within one month (extendable by two further months
+          for complex requests). We may ask you to verify your identity first. Because the only personal
+          data we hold about most visitors is enquiry emails, most requests can be fulfilled quickly.
+        </p>
+        <p class="mt-3">
+          <strong>Complaints:</strong> if you believe your data has been mishandled, you may complain to the
+          Irish supervisory authority, the <strong>Data Protection Commission</strong>
+          (<a href="https://www.dataprotection.ie/" class="text-primary underline" rel="noopener noreferrer">www.dataprotection.ie</a>).
+          We would appreciate the chance to resolve concerns directly first.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">8. Security</h2>
+        <p class="mt-3">
+          This is a static website served exclusively over HTTPS. We operate no databases, no server-side
+          code, and no third-party form processors, which keeps the attack surface minimal. Enquiry content
+          transits your own email provider; we recommend standard email security practices.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">9. Automated decision-making</h2>
+        <p class="mt-3">
+          We do not use automated decision-making or profiling that produces legal or similarly
+          significant effects concerning you.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">10. Changes to this policy</h2>
+        <p class="mt-3">
+          We may update this policy as the site or our tools change. The "last updated" date above always
+          reflects the current version.
+        </p>
+      </section>
+    </div>
+  </div>
+</Layout>

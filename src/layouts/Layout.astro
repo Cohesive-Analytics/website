@@ -33,22 +33,37 @@ const {
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Google Analytics 4 -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-E8VZJN47W1"></script>
+    <!-- Google Analytics 4 — Consent Mode v2 (GDPR / ePrivacy)
+         Default: analytics_storage DENIED -> cookieless diagnostic measurement only
+         (aggregate visit counts, no _ga cookies, no profiling, no ads features).
+         On "Accept All": consent update -> analytics_storage GRANTED -> cookies enabled. -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         window.dataLayer.push(arguments);
       }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+    </script>
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-E8VZJN47W1"></script>
+    <script is:inline>
       gtag('js', new Date());
       gtag('config', 'G-E8VZJN47W1');
+      try {
+        if (localStorage.getItem('cookie-consent') === 'accepted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+        }
+      } catch (e) {
+        /* storage blocked (private mode etc.) — stays cookieless */
+      }
     </script>
   </head>
 
@@ -64,7 +79,7 @@ const {
       <div class="header-bg absolute inset-0 bg-paper/95 opacity-0 shadow-sm backdrop-blur-sm transition-opacity duration-300"></div>
 
       <div class="relative mx-auto flex h-20 max-w-site items-center justify-between px-[4vw]">
-        <a href="#top" class="group" aria-label="Cohesive Analytics home">
+        <a href="/" class="group" aria-label="Cohesive Analytics home">
           <img
             src="/images/logo.png"
             alt="Cohesive Analytics"
@@ -73,9 +88,18 @@ const {
         </a>
 
         <nav class="hidden items-center gap-8 md:flex" aria-label="Main">
+          <a href="/#sherpa" class="text-sm font-medium text-ink transition-colors hover:text-primary">
+            About
+          </a>
+          <a href="/#approach" class="text-sm font-medium text-ink transition-colors hover:text-primary">
+            Approach
+          </a>
+          <a href="/#services" class="text-sm font-medium text-ink transition-colors hover:text-primary">
+            Services
+          </a>
           <a
-            href="#contact"
-            class="text-sm font-medium text-ink transition-colors hover:text-primary"
+            href="/#contact"
+            class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-paper transition-colors hover:bg-primary"
           >
             Contact
           </a>
@@ -100,7 +124,25 @@ const {
     >
       <nav class="flex flex-col gap-2 px-[6vw]" aria-label="Mobile">
         <a
-          href="#contact"
+          href="/#sherpa"
+          class="mobile-link rounded-2xl px-4 py-4 text-2xl font-semibold text-ink transition-colors hover:bg-accent-soft/30"
+        >
+          About
+        </a>
+        <a
+          href="/#approach"
+          class="mobile-link rounded-2xl px-4 py-4 text-2xl font-semibold text-ink transition-colors hover:bg-accent-soft/30"
+        >
+          Approach
+        </a>
+        <a
+          href="/#services"
+          class="mobile-link rounded-2xl px-4 py-4 text-2xl font-semibold text-ink transition-colors hover:bg-accent-soft/30"
+        >
+          Services
+        </a>
+        <a
+          href="/#contact"
           class="mobile-link rounded-2xl px-4 py-4 text-2xl font-semibold text-ink transition-colors hover:bg-accent-soft/30"
         >
           Contact
@@ -121,15 +163,25 @@ const {
     >
       <div class="mx-auto flex max-w-site flex-col items-start justify-between gap-4 md:flex-row md:items-center">
         <p class="max-w-3xl text-sm leading-relaxed text-paper/80">
-          We use cookies and Google Analytics to understand how you interact with our website. This helps us improve our services. By continuing to browse, you agree to our
-          <a href="/privacy-policy.html" class="text-accent underline hover:opacity-80">Privacy Policy</a>.
+          This site counts visits anonymously, without cookies. With your approval we also set
+          Google Analytics cookies to measure how you use the site across visits. The site works
+          fully either way. Details in our
+          <a href="/privacy-policy" class="text-accent underline hover:opacity-80">Privacy Policy</a>.
         </p>
-        <button
-          id="accept-cookies"
-          class="btn-pill shrink-0 bg-accent px-6 py-2.5 text-sm text-ink hover:bg-accent/85"
-        >
-          Accept &amp; Continue
-        </button>
+        <div class="flex shrink-0 gap-3">
+          <button
+            id="decline-cookies"
+            class="btn-pill shrink-0 border border-paper/40 bg-transparent px-6 py-2.5 text-sm text-paper hover:border-paper hover:bg-paper/10"
+          >
+            Decline Analytics
+          </button>
+          <button
+            id="accept-cookies"
+            class="btn-pill shrink-0 bg-accent px-6 py-2.5 text-sm text-ink hover:bg-accent/85"
+          >
+            Accept All
+          </button>
+        </div>
       </div>
     </div>
 
@@ -194,21 +246,44 @@ const {
         link.addEventListener('click', closeMenu)
       );
 
-      // Cookie banner
+      // Cookie consent banner (GDPR: analytics only after explicit accept)
       const banner = document.getElementById('cookie-banner');
       const acceptBtn = document.getElementById('accept-cookies');
+      const declineBtn = document.getElementById('decline-cookies');
 
-      if (banner && !localStorage.getItem('cookie-consent')) {
+      let storedConsent: string | null = null;
+      try {
+        storedConsent = localStorage.getItem('cookie-consent');
+      } catch {
+        storedConsent = 'accepted'; // storage unavailable — treat banner as answered
+      }
+
+      if (banner && storedConsent !== 'accepted' && storedConsent !== 'declined') {
         setTimeout(() => {
           banner.classList.remove('hidden');
           requestAnimationFrame(() => banner.classList.remove('translate-y-full'));
         }, 1200);
       }
 
-      acceptBtn?.addEventListener('click', () => {
-        localStorage.setItem('cookie-consent', 'accepted');
+      function dismissBanner() {
         banner?.classList.add('translate-y-full');
         setTimeout(() => banner?.classList.add('hidden'), 500);
+      }
+
+      acceptBtn?.addEventListener('click', () => {
+        try {
+          localStorage.setItem('cookie-consent', 'accepted');
+        } catch { /* private mode — consent applies to this pageview only */ }
+        const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+        w.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+        dismissBanner();
+      });
+
+      declineBtn?.addEventListener('click', () => {
+        try {
+          localStorage.setItem('cookie-consent', 'declined');
+        } catch { /* private mode */ }
+        dismissBanner();
       });
     </script>
   </body>

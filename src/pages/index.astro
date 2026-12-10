@@ -10,7 +10,7 @@ const description =
 <Layout title={title} description={description}>
   <div id="top">
     <!-- ============ Section 1: Hero (light) ============ -->
-    <section class="bg-paper px-[4vw] pb-16 pt-32 md:pb-24 md:pt-40">
+    <section class="bg-paper px-[4vw] pt-32 md:pt-40">
       <div class="mx-auto max-w-site">
         <h1 class="max-w-5xl text-3xl font-bold leading-tight tracking-tight text-ink md:text-5xl">
           A hands on data consultancy building and implementing
@@ -18,11 +18,12 @@ const description =
           plans for agile businesses.
         </h1>
 
-        <div class="relative mt-12 overflow-hidden rounded-hero md:mt-16">
+        <!-- Image overlaps into the next section to bridge hero → first text -->
+        <div class="relative z-10 -mb-14 mt-12 overflow-hidden rounded-hero shadow-xl shadow-ink/10 md:-mb-24 md:mt-16">
           <img
             src="/images/hero-boardroom.jpg"
             alt=""
-            class="block h-[45vh] w-full object-cover md:h-[65vh]"
+            class="block h-[45vh] w-full object-cover md:h-[62vh]"
             loading="eager"
             decoding="async"
           />
@@ -32,7 +33,7 @@ const description =
     </section>
 
     <!-- ============ Section 2: Data Sherpas (dark-bold: violet) ============ -->
-    <section id="sherpa" class="bg-primary px-[4vw] py-20 text-paper md:py-28">
+    <section id="sherpa" class="bg-primary px-[4vw] pb-20 pt-32 text-paper md:pb-28 md:pt-48">
       <div class="mx-auto max-w-site">
         <div class="flex flex-col gap-8 md:flex-row md:items-start md:gap-12">
           <img
@@ -49,7 +50,7 @@ const description =
           </h2>
         </div>
 
-        <div class="mt-12 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-2 md:gap-16 md:pl-0">
+        <div class="mt-12 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-2 md:gap-16">
           <p class="leading-relaxed text-paper/90 md:ml-[13.5rem]">
             Embarking on a data-driven transformation can be overwhelming. The path to success is
             rarely straightforward, and the choices you make today can significantly impact your
@@ -93,47 +94,52 @@ const description =
             loading="lazy"
             decoding="async"
           />
-          <h2 class="text-2xl font-bold leading-snug md:text-4xl">What We See and How We Help</h2>
+          <h2 class="text-2xl font-bold leading-snug md:text-4xl">
+            What We See and
+            <Highlight variant="scribble">How We Help</Highlight>
+          </h2>
         </div>
 
-        <div class="mt-12 overflow-hidden rounded-3xl md:mt-16">
-          <img
-            src="/images/sticky-note.jpg"
-            alt=""
-            class="block h-[35vh] w-full object-cover md:h-[55vh]"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+        <div class="mt-12 grid grid-cols-1 items-start gap-10 md:mt-16 md:grid-cols-2 md:gap-16">
+          <div class="overflow-hidden rounded-3xl shadow-lg shadow-ink/10 md:sticky md:top-28">
+            <img
+              src="/images/sticky-note.jpg"
+              alt=""
+              class="block h-[35vh] w-full object-cover md:h-[65vh]"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
 
-        <div class="mx-auto mt-12 max-w-4xl space-y-6 text-base leading-relaxed md:mt-16 md:text-lg">
-          <p>
-            In the fast-paced world of data, businesses often grapple with common challenges that
-            hinder their ability to unlock its full potential. Sluggish data teams struggling to
-            deliver timely insights, inconsistencies plaguing data integrity, and reports that fail
-            to inspire action are all too familiar roadblocks. The weight of past investments in
-            expensive tools, coupled with a data team feeling undervalued and perpetually chasing
-            perfection, can leave organizations feeling stuck.
-          </p>
-          <p>
-            We understand these frustrations and specialize in breaking down these complex
-            challenges into manageable parts, crafting a tailored roadmap for evolving your data
-            solutions and delivering tangible value every step of the way. We empower your data
-            teams, ensuring their contributions are recognized and celebrated, while fostering a
-            culture of continuous improvement and innovation.
-          </p>
-          <p>
-            Our approach is rooted in pragmatism and collaboration. We'll work alongside you to
-            identify quick wins, optimize existing tools, and implement sustainable processes that
-            drive efficiency and accuracy. We'll help you shift the focus from chasing perfection to
-            delivering actionable insights that fuel growth and informed decision-making.
-          </p>
-          <p>
-            With Cohesive Analytics, you'll gain a trusted partner dedicated to helping you
-            overcome data challenges, empower your team, and unlock the true value of your data
-            assets. We're here to guide you on your data journey, delivering measurable results and
-            transforming your organization into a data-driven powerhouse.
-          </p>
+          <div class="space-y-6 text-base leading-relaxed md:text-lg">
+            <p>
+              In the fast-paced world of data, businesses often grapple with common challenges that
+              hinder their ability to unlock its full potential. Sluggish data teams struggling to
+              deliver timely insights, inconsistencies plaguing data integrity, and reports that fail
+              to inspire action are all too familiar roadblocks. The weight of past investments in
+              expensive tools, coupled with a data team feeling undervalued and perpetually chasing
+              perfection, can leave organizations feeling stuck.
+            </p>
+            <p>
+              We understand these frustrations and specialize in breaking down these complex
+              challenges into manageable parts, crafting a tailored roadmap for evolving your data
+              solutions and delivering tangible value every step of the way. We empower your data
+              teams, ensuring their contributions are recognized and celebrated, while fostering a
+              culture of continuous improvement and innovation.
+            </p>
+            <p>
+              Our approach is rooted in pragmatism and collaboration. We'll work alongside you to
+              identify quick wins, optimize existing tools, and implement sustainable processes that
+              drive efficiency and accuracy. We'll help you shift the focus from chasing perfection to
+              delivering actionable insights that fuel growth and informed decision-making.
+            </p>
+            <p>
+              With Cohesive Analytics, you'll gain a trusted partner dedicated to helping you
+              overcome data challenges, empower your team, and unlock the true value of your data
+              assets. We're here to guide you on your data journey, delivering measurable results and
+              transforming your organization into a data-driven powerhouse.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -142,43 +148,46 @@ const description =
     <section id="data-driven" class="bg-accent-soft px-[4vw] py-20 text-ink md:py-28">
       <div class="mx-auto max-w-site">
         <h2 class="max-w-4xl text-2xl font-bold leading-snug md:text-4xl">
-          Data driven business aren't defined by their tools, their tools work for their people.
+          Data driven business aren't defined by their tools, their tools
+          <Highlight variant="circle">work for their people</Highlight>.
         </h2>
 
-        <div class="mt-12 overflow-hidden rounded-3xl md:mt-16">
-          <img
-            src="/images/paperwork-laptops.jpg"
-            alt=""
-            class="block h-[35vh] w-full object-cover md:h-[55vh]"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+        <div class="mt-12 grid grid-cols-1 items-center gap-10 md:mt-16 md:grid-cols-2 md:gap-16">
+          <div class="space-y-6 text-base leading-relaxed md:text-lg">
+            <p>
+              We care about long-term results by understanding your people and how they work,
+              tailoring data solutions to how you work.
+            </p>
+            <p>
+              Choosing the right technologies, building processes around them to make them resilient
+              to issues while keeping up to date with your business changing, and providing useful
+              data in useful formats means that we can help more businesses unlock the value of their
+              data at scale.
+            </p>
+            <p>
+              Taking a fractional leadership role rather than a traditional consulting role, we want
+              to be part of your success, but we know that we aren't needed full-time to get you on
+              the right track.
+            </p>
+            <p>
+              <a href="#services" class="link-arrow text-ink">
+                Learn about what we can do for you
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </p>
+          </div>
 
-        <div class="mx-auto mt-12 max-w-4xl space-y-6 text-base leading-relaxed md:mt-16 md:text-lg">
-          <p>
-            We care about long-term results by understanding your people and how they work,
-            tailoring data solutions to how you work.
-          </p>
-          <p>
-            Choosing the right technologies, building processes around them to make them resilient
-            to issues while keeping up to date with your business changing, and providing useful
-            data in useful formats means that we can help more businesses unlock the value of their
-            data at scale.
-          </p>
-          <p>
-            Taking a fractional leadership role rather than a traditional consulting role, we want
-            to be part of your success, but we know that we aren't needed full-time to get you on
-            the right track.
-          </p>
-          <p>
-            <a href="#services" class="link-arrow text-ink">
-              Learn about what we can do for you
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-              </svg>
-            </a>
-          </p>
+          <div class="overflow-hidden rounded-3xl shadow-lg shadow-ink/10 md:order-last">
+            <img
+              src="/images/paperwork-laptops.jpg"
+              alt=""
+              class="block h-[35vh] w-full object-cover md:h-[60vh]"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -187,56 +196,59 @@ const description =
     <section id="services" class="bg-paper px-[4vw] py-20 md:py-28">
       <div class="mx-auto max-w-site">
         <h2 class="max-w-4xl text-2xl font-bold leading-snug md:text-4xl">
-          We're obsessed with helping you reach your full potential.
+          We're obsessed with helping you reach your
+          <Highlight variant="scribble">full potential</Highlight>.
         </h2>
 
-        <div class="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-12">
-          <div>
-            <h3 class="text-lg font-semibold text-ink">Data Leadership</h3>
-            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink/75">
-              <li>Data Strategy</li>
-              <li>Mentorship</li>
-              <li>Hiring and right-sizing teams</li>
-              <li>Education and collaboration programmes</li>
-            </ul>
+        <div class="mt-12 grid grid-cols-1 gap-10 md:mt-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+          <div class="overflow-hidden rounded-3xl shadow-lg shadow-ink/10 lg:sticky lg:top-28">
+            <img
+              src="/images/services-portrait.jpeg"
+              alt=""
+              class="block w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
-          <div>
-            <h3 class="text-lg font-semibold text-ink">Quality and Governance</h3>
-            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink/75">
-              <li>Data definition consistency</li>
-              <li>Automated data quality checks and alerts</li>
-              <li>Peer-review processes</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold text-ink">Analytics &amp; Insights</h3>
-            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink/75">
-              <li>Embedded Analytics</li>
-              <li>Implement Agile development</li>
-              <li>Modern Interactive Dashboard Design</li>
-              <li>Enable ad-hoc and core development</li>
-              <li>Move from descriptive to predictive</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold text-ink">Data Infrastructure</h3>
-            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink/75">
-              <li>Cloud migration</li>
-              <li>Technical architecture evaluation</li>
-              <li>Data mapping and lineage</li>
-              <li>Capacity and security planning</li>
-            </ul>
-          </div>
-        </div>
 
-        <div class="mx-auto mt-16 max-w-md overflow-hidden rounded-3xl md:mt-20">
-          <img
-            src="/images/services-portrait.jpeg"
-            alt=""
-            class="block w-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
+          <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12">
+            <div>
+              <h3 class="text-lg font-semibold text-ink">Data Leadership</h3>
+              <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink/75">
+                <li>Data Strategy</li>
+                <li>Mentorship</li>
+                <li>Hiring and right-sizing teams</li>
+                <li>Education and collaboration programmes</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-ink">Quality and Governance</h3>
+              <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink/75">
+                <li>Data definition consistency</li>
+                <li>Automated data quality checks and alerts</li>
+                <li>Peer-review processes</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-ink">Analytics &amp; Insights</h3>
+              <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink/75">
+                <li>Embedded Analytics</li>
+                <li>Implement Agile development</li>
+                <li>Modern Interactive Dashboard Design</li>
+                <li>Enable ad-hoc and core development</li>
+                <li>Move from descriptive to predictive</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-ink">Data Infrastructure</h3>
+              <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink/75">
+                <li>Cloud migration</li>
+                <li>Technical architecture evaluation</li>
+                <li>Data mapping and lineage</li>
+                <li>Capacity and security planning</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -244,7 +256,10 @@ const description =
     <!-- ============ Section 6: Get in Contact (black) ============ -->
     <section id="contact" class="bg-ink px-[4vw] py-20 text-paper md:py-28">
       <div class="mx-auto max-w-site">
-        <h2 class="text-center text-2xl font-bold md:text-4xl">Get in Contact</h2>
+        <h2 class="text-center text-2xl font-bold md:text-4xl">
+          Get in
+          <Highlight variant="circle" strokeWidth={3.5}>Contact</Highlight>
+        </h2>
 
         <!--
           To switch from mailto: to Formspree later:
