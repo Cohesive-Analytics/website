@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs (never commit these)
+dist/
+build/
+.cache/
+.houston/
+
+# Offline reference archive (never commit or deploy)
+/archive_backup/
+archive_backup.html
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.secret
+
+# Logs and temp files
+logs/
+tmp/
+temp/
+*.log
+
+# OS specific
+Thumbs.db
+ehthumbs.db

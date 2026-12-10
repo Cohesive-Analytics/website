@@ -1,0 +1,92 @@
+---
+interface Props {
+  variant?: 'scribble' | 'circle';
+  color?: string;
+  strokeWidth?: number;
+}
+
+const { variant = 'scribble', color = 'hsl(42.5, 100%, 67.6%)', strokeWidth = 6 } = Astro.props;
+---
+
+<span class="highlight-word relative inline-block">
+  <slot />
+  {variant === 'scribble' && (
+    <svg
+      class="pointer-events-none absolute -bottom-1 left-0 h-[0.3em] w-full overflow-visible"
+      viewBox="0 0 200 20"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        class="highlight-path"
+        d="M3,14 Q28,5 53,12 T103,10 T153,13 T197,8"
+        fill="none"
+        stroke={color}
+        stroke-width={strokeWidth}
+        stroke-linecap="square"
+      />
+    </svg>
+  )}
+  {variant === 'circle' && (
+    <svg
+      class="pointer-events-none absolute -left-[0.35em] -top-[0.18em] h-[calc(100%+0.36em)] w-[calc(100%+0.7em)] overflow-visible"
+      viewBox="0 0 200 60"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        class="highlight-path"
+        d="M100,6 C146,3 193,14 194,30 C195,47 149,56 100,56 C51,56 6,47 6,30 C6,13 49,5 96,4 C118,3.5 142,6 158,10"
+        fill="none"
+        stroke={color}
+        stroke-width={strokeWidth - 2}
+        stroke-linecap="round"
+      />
+    </svg>
+  )}
+</span>
+
+<style>
+  .highlight-path {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+  }
+
+  .highlight-visible .highlight-path {
+    animation: highlight-draw 0.5s ease forwards;
+  }
+
+  @keyframes highlight-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .highlight-path {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const highlights = document.querySelectorAll<HTMLElement>('.highlight-word');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('highlight-visible');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.6 }
+    );
+    highlights.forEach((el) => observer.observe(el));
+  } else {
+    highlights.forEach((el) => el.classList.add('highlight-visible'));
+  }
+</script>
