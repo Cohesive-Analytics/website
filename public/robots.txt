@@ -1,4 +1,60 @@
+# Cohesive Analytics — robots.txt
+# Policy: fully open. Search engines and AI answer engines are both welcome
+# to crawl, index, and cite this site. A curated summary for LLMs lives at
+# /llms.txt — change policy there and here together.
+
 User-agent: *
+Allow: /
+
+# --- AI crawlers & answer engines: explicitly allowed ---
+# Being citable by AI assistants is an intentional discovery channel.
+# If that ever changes, set Disallow: / for the relevant bot below.
+
+# OpenAI — ChatGPT training, search indexing, and user-triggered fetches
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic — Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google — Gemini / AI Overviews grounding (distinct from Googlebot search)
+User-agent: Google-Extended
+Allow: /
+
+# Apple — Apple Intelligence
+User-agent: Applebot-Extended
+Allow: /
+
+# Common Crawl — feeds many LLM training corpora
+User-agent: CCBot
+Allow: /
+
+# Amazon — model training / Alexa
+User-agent: Amazonbot
+Allow: /
+
+# Meta — Llama / AI
+User-agent: meta-externalagent
 Allow: /
 
 Sitemap: https://www.cohesiveanalytics.ie/sitemap.xml

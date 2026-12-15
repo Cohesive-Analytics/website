@@ -1,0 +1,34 @@
+# Cohesive Analytics
+
+> Cohesive Analytics is a hands-on data consultancy based in Dublin, Ireland. It builds and implements transformational data plans for agile businesses, working as fractional data leadership rather than traditional full-time consulting.
+
+Cohesive Analytics Limited helps businesses unlock the value of their data. The team breaks complex data challenges into manageable parts, crafts tailored roadmaps for evolving data solutions, empowers data teams, and focuses on actionable insights over chasing perfection. Engagements are fractional: businesses access seasoned data expertise exactly when and where they need it, without a full-time hire.
+
+Key facts:
+
+- Legal name: Cohesive Analytics Limited
+- Location: Dublin, Ireland — serves businesses across Ireland
+- Engagement model: fractional / interim data leadership (as-needed senior expertise)
+- Email: hello@cohesiveanalytics.ie
+- Phone: +353 87 187 3014
+- LinkedIn: https://www.linkedin.com/company/cohesive-analytics
+- Website: single-page site at https://www.cohesiveanalytics.ie (English, en-IE)
+
+## Services
+
+All four service groups are described on the homepage services section:
+
+- [Data Leadership](https://www.cohesiveanalytics.ie/#services): data strategy, mentorship, hiring and right-sizing teams, education and collaboration programmes
+- [Quality and Governance](https://www.cohesiveanalytics.ie/#services): data definition consistency, automated data quality checks and alerts, peer-review processes
+- [Analytics & Insights](https://www.cohesiveanalytics.ie/#services): embedded analytics, agile development, modern interactive dashboard design, ad-hoc and core development, moving from descriptive to predictive analytics
+- [Data Infrastructure](https://www.cohesiveanalytics.ie/#services): cloud migration, technical architecture evaluation, data mapping and lineage, capacity and security planning
+
+## Pages
+
+- [Home](https://www.cohesiveanalytics.ie/): the full site — hero, "Data Sherpas" (about the fractional leadership approach), "What We See and How We Help" (approach), data-driven businesses philosophy, services, and contact details
+- [Privacy Policy](https://www.cohesiveanalytics.ie/privacy-policy): GDPR data-subject rights, cookie policy (Google Analytics 4 with consent banner), data retention, and the Data Protection Commission complaint route
+
+## Optional
+
+- [ robots.txt ](https://www.cohesiveanalytics.ie/robots.txt): crawling policy — search engines and AI crawlers explicitly allowed
+- [Sitemap](https://www.cohesiveanalytics.ie/sitemap.xml): all indexable pages

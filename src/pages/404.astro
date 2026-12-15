@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const rawBase = import.meta.env.BASE_URL;
+const PREFIX = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+const title = 'Page Not Found — Cohesive Analytics';
+const description = 'The page you are looking for could not be found.';
+---
+
+<Layout title={title} description={description}>
+  <section class="bg-paper px-[4vw] pb-24 pt-40 md:pt-52">
+    <div class="mx-auto max-w-site text-center">
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary">404</p>
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-ink md:text-5xl">
+        Page not found
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink/70 md:text-lg">
+        The page you are looking for doesn't exist or has been moved.
+        Head back to the homepage — everything lives on one page.
+      </p>
+      <a
+        href={PREFIX}
+        class="btn-pill mt-10 inline-block bg-ink px-8 py-3 text-sm font-medium text-paper transition-colors hover:bg-primary"
+      >
+        Back to homepage
+      </a>
+    </div>
+  </section>
+</Layout>

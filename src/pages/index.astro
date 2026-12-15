@@ -14,20 +14,75 @@ const description =
   <script type="application/ld+json" is:inline>
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Cohesive Analytics",
-      "legalName": "Cohesive Analytics Limited",
-      "url": "https://www.cohesiveanalytics.ie",
-      "logo": "https://www.cohesiveanalytics.ie/images/logo.png",
-      "email": "hello@cohesiveanalytics.ie",
-      "telephone": "+353871873014",
-      "description": "A hands on data consultancy building and implementing transformational plans for agile businesses.",
-      "areaServed": "Ireland",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Dublin",
-        "addressCountry": "IE"
-      }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.cohesiveanalytics.ie/#website",
+          "url": "https://www.cohesiveanalytics.ie/",
+          "name": "Cohesive Analytics",
+          "inLanguage": "en-IE",
+          "publisher": { "@id": "https://www.cohesiveanalytics.ie/#business" }
+        },
+        {
+          "@type": ["LocalBusiness", "Organization"],
+          "@id": "https://www.cohesiveanalytics.ie/#business",
+          "name": "Cohesive Analytics",
+          "legalName": "Cohesive Analytics Limited",
+          "url": "https://www.cohesiveanalytics.ie",
+          "logo": "https://www.cohesiveanalytics.ie/images/logo.png",
+          "image": "https://www.cohesiveanalytics.ie/images/og-card.png",
+          "email": "hello@cohesiveanalytics.ie",
+          "telephone": "+353871873014",
+          "description": "A hands on data consultancy building and implementing transformational plans for agile businesses.",
+          "areaServed": "Ireland",
+          "sameAs": ["https://www.linkedin.com/company/cohesive-analytics"],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dublin",
+            "addressCountry": "IE"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://www.cohesiveanalytics.ie/#data-leadership",
+          "name": "Data Leadership",
+          "serviceType": "Data Leadership",
+          "description": "Data strategy, mentorship, hiring and right-sizing teams, education and collaboration programmes.",
+          "url": "https://www.cohesiveanalytics.ie/#services",
+          "provider": { "@id": "https://www.cohesiveanalytics.ie/#business" },
+          "areaServed": "Ireland"
+        },
+        {
+          "@type": "Service",
+          "@id": "https://www.cohesiveanalytics.ie/#quality-governance",
+          "name": "Quality and Governance",
+          "serviceType": "Quality and Governance",
+          "description": "Data definition consistency, automated data quality checks and alerts, peer-review processes.",
+          "url": "https://www.cohesiveanalytics.ie/#services",
+          "provider": { "@id": "https://www.cohesiveanalytics.ie/#business" },
+          "areaServed": "Ireland"
+        },
+        {
+          "@type": "Service",
+          "@id": "https://www.cohesiveanalytics.ie/#analytics-insights",
+          "name": "Analytics & Insights",
+          "serviceType": "Analytics and Insights",
+          "description": "Embedded analytics, agile development, modern interactive dashboard design, ad-hoc and core development, moving from descriptive to predictive analytics.",
+          "url": "https://www.cohesiveanalytics.ie/#services",
+          "provider": { "@id": "https://www.cohesiveanalytics.ie/#business" },
+          "areaServed": "Ireland"
+        },
+        {
+          "@type": "Service",
+          "@id": "https://www.cohesiveanalytics.ie/#data-infrastructure",
+          "name": "Data Infrastructure",
+          "serviceType": "Data Infrastructure",
+          "description": "Cloud migration, technical architecture evaluation, data mapping and lineage, capacity and security planning.",
+          "url": "https://www.cohesiveanalytics.ie/#services",
+          "provider": { "@id": "https://www.cohesiveanalytics.ie/#business" },
+          "areaServed": "Ireland"
+        }
+      ]
     }
   </script>
   <div id="top">
@@ -43,7 +98,7 @@ const description =
         <!-- Image overlaps into the next section to bridge hero → first text -->
         <div class="relative z-10 -mb-14 mt-12 overflow-hidden rounded-hero shadow-xl shadow-ink/10 md:-mb-24 md:mt-16">
           <img
-            src={`${PREFIX}images/hero-boardroom.jpg`}
+            src={`${PREFIX}images/hero-boardroom.webp`}
             alt=""
             class="block h-[45vh] w-full object-cover md:h-[62vh]"
             loading="eager"
@@ -125,7 +180,7 @@ const description =
         <div class="mt-12 grid grid-cols-1 items-start gap-10 md:mt-16 md:grid-cols-2 md:gap-16">
           <div class="overflow-hidden rounded-3xl shadow-lg shadow-ink/10 md:sticky md:top-28">
             <img
-              src={`${PREFIX}images/sticky-note.jpg`}
+              src={`${PREFIX}images/sticky-note.webp`}
               alt=""
               class="block h-[35vh] w-full object-cover md:h-[65vh]"
               loading="lazy"
@@ -203,7 +258,7 @@ const description =
 
           <div class="overflow-hidden rounded-3xl shadow-lg shadow-ink/10 md:order-last">
             <img
-              src={`${PREFIX}images/paperwork-laptops.jpg`}
+              src={`${PREFIX}images/paperwork-laptops.webp`}
               alt=""
               class="block h-[35vh] w-full object-cover md:h-[60vh]"
               loading="lazy"
@@ -225,7 +280,7 @@ const description =
         <div class="mt-12 grid grid-cols-1 gap-10 md:mt-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
           <div class="overflow-hidden rounded-3xl shadow-lg shadow-ink/10 lg:sticky lg:top-28">
             <img
-              src={`${PREFIX}images/services-portrait.jpeg`}
+              src={`${PREFIX}images/services-portrait.webp`}
               alt=""
               class="block w-full object-cover"
               loading="lazy"
